@@ -1,36 +1,41 @@
-AXÉ GESTÃO — PACOTE DE PREPARAÇÃO TÉCNICA 2.0
+AXÉ GESTÃO — VERSÃO DEMONSTRATIVA ATUALIZADA
 
 O QUE ESTÁ INCLUÍDO
-- index.html: protótipo visual responsivo, com áreas demonstrativas de administrador e Meu Axé.
-- database/postgresql-reference.sql: modelo inicial de dados para PostgreSQL, sujeito a adaptação ao banco que o responsável escolher.
-- docs/PROXIMAS-ETAPAS.md: plano para transformar o protótipo em serviço real.
-- .env.example: lista de variáveis esperadas no futuro backend (sem credenciais).
+- Interface responsiva para celular e computador, com identidade visual preta e dourada.
+- Visão geral, cadastro demonstrativo de filhos da casa e controle demonstrativo de mensalidades.
+- Meu Axé (visualização ilustrativa).
+- Área de Estudos e Área de Ervas.
+- Espaço dedicado à Kimbanda.
+- Calendário da casa para dias de toque, giras, funções e outros compromissos.
+- Avisos da casa para comunicados aos integrantes.
+- Base inicial de API Node.js/Express com rotas de autenticação, integrantes e cobranças.
 
 CONFIGURAÇÕES DEFINIDAS
 - Nome: Axé Gestão
-- Tradição: Umbanda
+- Tradição: Umbanda, com espaço de organização para Kimbanda
 - Identidade visual: preto e dourado
 - Área dos filhos: Meu Axé
-- Acesso: administrador e filhos da casa
+- Acesso planejado: administrador e filhos da casa
 - Mensalidade: R$ 50,00
 - Vencimento: dia 10
 - Formato: site responsivo para celular e computador
 
-COMO TESTAR A DEMONSTRAÇÃO
-1. Extraia o ZIP.
-2. Abra index.html em um navegador atualizado.
-3. Escolha Administrador ou Meu Axé.
-4. Digite qualquer usuário e senha não vazios.
+LIMITAÇÕES IMPORTANTES — LEIA ANTES DE USAR
+Esta entrega ainda NÃO está pronta para produção.
+- O login exibido na interface é apenas demonstrativo: qualquer usuário e senha não vazios entram.
+- Cadastros, pagamentos, calendário e avisos desta interface ficam no armazenamento local do navegador; não são sincronizados entre dispositivos.
+- A API é apenas uma base técnica. O banco de dados não foi escolhido nem conectado.
+- Não há fluxo seguro para criar o primeiro administrador.
+- O Meu Axé ainda não possui isolamento real de dados por integrante na interface demonstrativa.
+- Não cadastre dados pessoais reais, CPF, endereço, dados bancários, informações de saúde ou informações religiosas sensíveis nesta versão.
 
-LIMITAÇÕES IMPORTANTES
-Este pacote NÃO é uma plataforma pronta para produção.
-- O login é apenas demonstrativo: qualquer usuário/senha não vazios entram.
-- Os dados ficam no armazenamento local do navegador e não são compartilhados entre dispositivos.
-- Não há backend, banco remoto, autenticação segura, recuperação de senha ou isolamento real entre contas.
-- A área Meu Axé ainda não está protegida para que cada filho veja exclusivamente os próprios dados.
-- Não cadastre dados pessoais reais, CPF, endereço, dados bancários ou informações sensíveis nesta demonstração.
+O QUE FALTA PARA USO REAL
+1. O responsável escolher o provedor de banco de dados.
+2. Implementar o adaptador e conectar a API ao banco escolhido.
+3. Criar com segurança o primeiro administrador e o fluxo de convite dos integrantes.
+4. Ligar a interface à API e substituir o login demonstrativo por autenticação real.
+5. Implementar permissões para cada integrante consultar somente os próprios dados.
+6. Implementar sincronização, backups, testes, monitoramento e proteção CSRF conforme a hospedagem.
+7. Configurar domínio, HTTPS, variáveis de ambiente e revisar privacidade/LGPD.
 
-PRÓXIMO PASSO OBRIGATÓRIO
-Antes de publicar, o responsável precisa escolher o provedor de banco de dados e hospedagem. O SQL incluído é apenas uma referência PostgreSQL; não cria uma conta, banco, domínio ou hospedagem. As credenciais e chaves devem ser configuradas no servidor, nunca expostas no HTML/JavaScript do navegador.
-
-Privacidade: coletar somente dados necessários, definir quem pode consultar cada informação, implementar controles de acesso, HTTPS, backups, política de privacidade e medidas compatíveis com a LGPD.
+A decisão do banco de dados permanece com o responsável pelo Axé Gestão. Nenhum banco foi escolhido ou conectado nesta versão.
