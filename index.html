@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div class="stat"><small>Pagamentos do mês</small><strong id="paidCount">0</strong></div>
 <div class="stat"><small>Em aberto / atraso</small><strong id="pendingCount">0</strong></div>
 </section>
-<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button></nav>
+<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button></nav>
 <section id="overview" class="panel tab">
 <h2>Resumo das mensalidades</h2><p class="muted">Valor igual para todos: R$ 50,00. Vencimento padrão: dia 10.</p>
 <div id="overviewTable"></div>
@@ -68,6 +68,28 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <section id="myaxe" class="panel tab hidden">
 <h2>Meu Axé</h2><p class="muted">Área ilustrativa do integrante. A seleção abaixo é apenas uma simulação; o acesso individual seguro será ativado com autenticação no servidor.</p>
 <div class="field" style="max-width:420px"><label for="myMember">Visualizar como</label><select id="myMember"></select></div><div id="mySummary" style="margin-top:16px"></div>
+</section>
+<section id="studies" class="panel tab hidden">
+<h2>Área de Estudos</h2>
+<p class="muted">Espaço para organizar materiais de aprendizado da casa. Os conteúdos abaixo são exemplos iniciais e podem ser substituídos ou ampliados pela liderança religiosa.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px">
+  <article class="stat"><small>Fundamentos</small><strong style="font-size:19px">Umbanda</strong><p class="muted">História, valores, respeito, caridade e diversidade das tradições.</p></article>
+  <article class="stat"><small>Prática e tradição</small><strong style="font-size:19px">Rituais</strong><p class="muted">Estudo orientado dos fundamentos e costumes específicos da própria casa.</p></article>
+  <article class="stat"><small>Aprendizado</small><strong style="font-size:19px">Materiais</strong><p class="muted">Área preparada para reunir apostilas, textos, avisos de aulas e referências.</p></article>
+</div>
+<div class="notice" style="margin-top:16px">A orientação da dirigente ou do dirigente da casa deve prevalecer quando houver diferenças entre linhas, fundamentos e tradições.</div>
+</section>
+<section id="herbs" class="panel tab hidden">
+<h2>Área de Ervas</h2>
+<p class="muted">Consulta de referências sobre ervas e práticas tradicionais. Os usos variam entre casas e tradições; confirme sempre os fundamentos com a liderança religiosa.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px">
+  <article class="stat"><small>Prática tradicional</small><strong style="font-size:19px">Banhos</strong><p class="muted">Espaço para registrar orientações da casa, preparo tradicional e cuidados de segurança.</p></article>
+  <article class="stat"><small>Prática tradicional</small><strong style="font-size:19px">Defumações</strong><p class="muted">Registro de finalidades ritualísticas, orientações de uso e cuidados com fumaça e ventilação.</p></article>
+  <article class="stat"><small>Prática tradicional</small><strong style="font-size:19px">Amacis</strong><p class="muted">Área para documentar fundamentos e orientações transmitidos pela liderança da casa.</p></article>
+</div>
+<h2 style="margin-top:22px">Ficha de erva</h2>
+<div class="empty">O catálogo poderá reunir nome popular, nome científico, fotografia, tradição/linha relacionada, uso ritualístico registrado pela casa e observações de segurança.</div>
+<div class="notice" style="margin-top:14px"><strong>Cuidados importantes:</strong> não ingerir ervas nem aplicar preparações na pele ou nos olhos sem orientação profissional adequada. Plantas podem causar alergias, intoxicações e interações; fumaça pode agravar problemas respiratórios. Gestantes, crianças e pessoas com condições de saúde exigem cuidados especiais. Este espaço é cultural e religioso, não substitui orientação médica.</div>
 </section>
 <footer>Axé Gestão • Protótipo de interface • Próxima etapa: autenticação, API e banco de dados escolhido pelo responsável.</footer>
 </main>
