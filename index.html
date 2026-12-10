@@ -78,6 +78,8 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
   <article class="stat"><small>Aprendizado</small><strong style="font-size:19px">Materiais</strong><p class="muted">Área preparada para reunir apostilas, textos, avisos de aulas e referências.</p></article>
 </div>
 <div class="notice" style="margin-top:16px">A orientação da dirigente ou do dirigente da casa deve prevalecer quando houver diferenças entre linhas, fundamentos e tradições.</div>
+<h2 style="margin-top:22px">Adicionar material de estudo</h2>
+<div id="studyAdmin"><form id="studyForm"><div class="field"><label for="studyTitle">Título</label><input id="studyTitle" maxlength="100" required placeholder="Título do material"></div><div class="field"><label for="studyCategory">Tema</label><input id="studyCategory" maxlength="60" placeholder="Ex.: História, fundamentos"></div><div class="field" style="grid-column:1/-1"><label for="studyText">Resumo ou anotação</label><textarea id="studyText" rows="3" maxlength="2000" required style="width:100%;background:#111;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:8px"></textarea></div><button type="submit">Salvar material</button></form></div><div id="studyList" style="margin-top:16px"></div>
 </section>
 <section id="herbs" class="panel tab hidden">
 <h2>Área de Ervas</h2>
@@ -90,6 +92,8 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <h2 style="margin-top:22px">Ficha de erva</h2>
 <div class="empty">O catálogo poderá reunir nome popular, nome científico, fotografia, tradição/linha relacionada, uso ritualístico registrado pela casa e observações de segurança.</div>
 <div class="notice" style="margin-top:14px"><strong>Cuidados importantes:</strong> não ingerir ervas nem aplicar preparações na pele ou nos olhos sem orientação profissional adequada. Plantas podem causar alergias, intoxicações e interações; fumaça pode agravar problemas respiratórios. Gestantes, crianças e pessoas com condições de saúde exigem cuidados especiais. Este espaço é cultural e religioso, não substitui orientação médica.</div>
+<h2 style="margin-top:22px">Cadastrar erva no catálogo</h2>
+<div id="herbAdmin"><form id="herbForm"><div class="field"><label for="herbName">Nome popular</label><input id="herbName" maxlength="100" required></div><div class="field"><label for="herbScientific">Nome científico (opcional)</label><input id="herbScientific" maxlength="120"></div><div class="field"><label for="herbPurpose">Referência tradicional</label><input id="herbPurpose" maxlength="300" placeholder="Registro cultural da casa"></div><div class="field" style="grid-column:1/-1"><label for="herbNotes">Observações e cuidados</label><textarea id="herbNotes" rows="3" maxlength="1000" style="width:100%;background:#111;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:8px"></textarea></div><button type="submit">Adicionar erva</button></form></div><div id="herbList" style="margin-top:16px"></div>
 </section>
 <section id="kimbanda" class="panel tab hidden">
 <h2>Espaço Kimbanda</h2>
@@ -146,6 +150,12 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 const KEY='axe-gestao-demo-v3';
 const EVENT_KEY='axe-gestao-calendar-v1';
 const NOTICE_KEY='axe-gestao-notices-v1';
+const STUDY_KEY='axe-gestao-studies-v1';
+const HERB_KEY='axe-gestao-herbs-v1';
+let studyItems=[];try{studyItems=JSON.parse(localStorage.getItem(STUDY_KEY))||[]}catch{studyItems=[]}
+let herbItems=[];try{herbItems=JSON.parse(localStorage.getItem(HERB_KEY))||[]}catch{herbItems=[]}
+const saveStudies=()=>localStorage.setItem(STUDY_KEY,JSON.stringify(studyItems));
+const saveHerbs=()=>localStorage.setItem(HERB_KEY,JSON.stringify(herbItems));
 let notices=[];try{notices=JSON.parse(localStorage.getItem(NOTICE_KEY))||[]}catch{notices=[]}
 const saveNotices=()=>localStorage.setItem(NOTICE_KEY,JSON.stringify(notices));
 let calendarEvents=[];try{calendarEvents=JSON.parse(localStorage.getItem(EVENT_KEY))||[]}catch{calendarEvents=[]}
@@ -153,6 +163,12 @@ let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let demoRole='admin';
 const saveEvents=()=>localStorage.setItem(EVENT_KEY,JSON.stringify(calendarEvents));
 const localISO=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day};
+function renderKnowledge(){
+ el('studyAdmin').classList.toggle('hidden',demoRole!=='admin');
+ el('herbAdmin').classList.toggle('hidden',demoRole!=='admin');
+ el('studyList').innerHTML=studyItems.length?studyItems.map(x=>'<article class="stat" style="margin:8px 0;padding:13px"><strong style="font-size:17px">'+esc(x.title)+'</strong><small class="muted">'+esc(x.category||'Material de estudo')+'</small><p style="white-space:pre-wrap;margin:8px 0">'+esc(x.text)+'</p>'+(demoRole==='admin'?'<button type="button" class="secondary" data-delete-study="'+esc(x.id)+'">Excluir</button>':'')+'</article>').join(''):'<p class="empty">Ainda não há materiais cadastrados.</p>';
+ el('herbList').innerHTML=herbItems.length?herbItems.map(x=>'<article class="stat" style="margin:8px 0;padding:13px"><strong style="font-size:17px">'+esc(x.name)+'</strong><p class="muted" style="margin:3px 0">'+esc(x.scientific||'Nome científico não informado')+'</p><p>'+esc(x.purpose||'Sem referência registrada')+'</p>'+(x.notes?'<p class="muted">'+esc(x.notes)+'</p>':'')+(demoRole==='admin'?'<button type="button" class="secondary" data-delete-herb="'+esc(x.id)+'">Excluir</button>':'')+'</article>').join(''):'<p class="empty">Nenhuma erva cadastrada.</p>';
+}
 function renderNotices(){
  el('noticeAdmin').classList.toggle('hidden',demoRole!=='admin');
  el('noticeList').innerHTML=notices.length?[...notices].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(n=>'<article class="stat" style="margin:10px 0;padding:14px"><strong style="font-size:18px">'+esc(n.title)+'</strong><p style="white-space:pre-wrap;margin:8px 0">'+esc(n.body)+'</p><small class="muted">'+new Date(n.createdAt).toLocaleString('pt-BR')+'</small>'+(demoRole==='admin'?'<div style="margin-top:10px"><button type="button" class="secondary" data-delete-notice="'+esc(n.id)+'">Excluir aviso</button></div>':'')+'</article>').join(''):'<p class="empty">Nenhum aviso publicado.</p>';
@@ -200,6 +216,10 @@ function render(){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderMy(){let m=data.members.find(x=>x.id===el('myMember').value)||data.members[0];el('mySummary').innerHTML=m?`<div class="stat"><small>Integrante</small><strong>${esc(m.name)}</strong><p>Status da mensalidade atual: ${statusFor(m)==='Pago'?'<span class="pill ok">Pago</span>':'<span class="pill late">Em aberto</span>'}</p><p class="muted">Mensalidade: R$ 50,00 • Vencimento: dia 10</p></div>`:'<p class="empty">Ainda não há cadastro para exibir.</p>'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+el('studyForm').addEventListener('submit',e=>{e.preventDefault();if(demoRole!=='admin')return;studyItems.push({id:crypto.randomUUID(),title:el('studyTitle').value.trim(),category:el('studyCategory').value.trim(),text:el('studyText').value.trim()});saveStudies();e.target.reset();renderKnowledge()});
+el('studyList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-study]');if(!b||demoRole!=='admin')return;studyItems=studyItems.filter(x=>x.id!==b.dataset.deleteStudy);saveStudies();renderKnowledge()});
+el('herbForm').addEventListener('submit',e=>{e.preventDefault();if(demoRole!=='admin')return;herbItems.push({id:crypto.randomUUID(),name:el('herbName').value.trim(),scientific:el('herbScientific').value.trim(),purpose:el('herbPurpose').value.trim(),notes:el('herbNotes').value.trim()});saveHerbs();e.target.reset();renderKnowledge()});
+el('herbList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-herb]');if(!b||demoRole!=='admin')return;herbItems=herbItems.filter(x=>x.id!==b.dataset.deleteHerb);saveHerbs();renderKnowledge()});
 el('noticeForm').addEventListener('submit',e=>{e.preventDefault();if(demoRole!=='admin')return;notices.push({id:crypto.randomUUID(),title:el('noticeTitle').value.trim(),body:el('noticeBody').value.trim(),createdAt:new Date().toISOString()});saveNotices();e.target.reset();renderNotices();alert('Aviso publicado neste navegador.')});
 el('noticeList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-notice]');if(!b||demoRole!=='admin')return;notices=notices.filter(n=>n.id!==b.dataset.deleteNotice);saveNotices();renderNotices()});
 el('memberForm').addEventListener('submit',e=>{e.preventDefault();data.members.push({id:crypto.randomUUID(),name:el('memberName').value.trim(),email:el('memberEmail').value.trim(),status:el('memberStatus').value});save();e.target.reset();render()});
@@ -214,6 +234,7 @@ el('demoLogin').addEventListener('submit',e=>{
  demoRole=role;
  renderCalendar();
  renderNotices();
+ renderKnowledge();
  el('loginScreen').classList.add('hidden');
  el('appMain').classList.remove('hidden');
  document.querySelector('header').classList.remove('hidden');
@@ -240,5 +261,6 @@ el('calendarNext').addEventListener('click',()=>{calendarCursor=new Date(calenda
 el('eventList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-event]');if(!b||demoRole!=='admin')return;calendarEvents=calendarEvents.filter(x=>x.id!==b.dataset.deleteEvent);saveEvents();renderCalendar()});
 renderCalendar();
 renderNotices();
+renderKnowledge();
 render();
 </script></body></html>
