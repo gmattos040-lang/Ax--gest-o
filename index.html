@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Axé Gestão | Painel</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#232323;--gold:#d6ad55;--gold2:#f0d48e;--text:#f5f1e8;--muted:#b8b0a0;--line:#39352c;--red:#e47c72;--green:#8fc59a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line);background:#141414;position:sticky;top:0;z-index:3}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px;color:var(--gold2)}.brand span{color:white}
+header small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.5px}
+button,.btn{border:1px solid var(--gold);background:var(--gold);color:#17130a;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--gold2)}button:focus,input:focus,select:focus{outline:2px solid var(--gold2);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:24px 18px 60px}.notice{border:1px solid #7c632e;background:#2a2418;color:#f3dfb1;padding:12px 14px;border-radius:10px;margin-bottom:20px}
+.welcome{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:22px}.welcome h1{margin:0;font-size:28px}.welcome p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px;color:var(--gold2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button{background:transparent;color:var(--muted);border-color:var(--line)}.tabs button.active{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.panel h2{font-size:18px;margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px}.field label{color:var(--muted);font-size:13px}.field input,.field select{width:100%;background:#111;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:8px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}form button{align-self:end;height:42px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);font-weight:600}
+.pill{padding:4px 9px;border-radius:99px;font-size:12px;background:#302a1d;color:var(--gold2)}.pill.ok{background:#1e3023;color:var(--green)}.pill.late{background:#38221f;color:#ffaaa1}
+.empty{color:var(--muted);padding:18px 0}.hidden{display:none!important}.muted{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:760px){header{padding:13px 15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{align-items:start;flex-direction:column}form{grid-template-columns:1fr 1fr}main{padding:18px 13px 45px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:22px}form{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{width:100%}table{font-size:13px}th,td{padding:8px 5px}}
+</style></head>
+<body>
+
+<section id="loginScreen" style="min-height:100vh;display:grid;place-items:center;padding:22px;background:#101010">
+  <div style="width:min(100%,430px);background:#1b1b1b;border:1px solid #39352c;border-radius:18px;padding:26px">
+    <div style="font-size:27px;font-weight:800;color:#f0d48e">Axé <span style="color:white">Gestão</span></div>
+    <p style="color:#b8b0a0;margin-top:2px">Acesso à gestão do terreiro</p>
+    <div class="notice" style="font-size:13px;margin:18px 0">Demonstração visual: este acesso não autentica usuários nem protege dados. Não use senhas ou dados reais.</div>
+    <form id="demoLogin" style="grid-template-columns:1fr">
+      <div class="field"><label for="loginRole">Tipo de acesso</label><select id="loginRole"><option value="admin">Administrador</option><option value="member">Filho(a) da casa — Meu Axé</option></select></div>
+      <div class="field"><label for="loginUser">Usuário de demonstração</label><input id="loginUser" placeholder="Digite qualquer identificação" required></div>
+      <div class="field"><label for="loginPass">Senha de demonstração</label><input id="loginPass" type="password" placeholder="Digite qualquer texto" required></div>
+      <button type="submit">Entrar na demonstração</button>
+    </form>
+    <p style="font-size:12px;color:#b8b0a0;margin-bottom:0">A autenticação verdadeira será conectada ao servidor na etapa de backend.</p>
+  </div>
+</section>
+\n<header><div class="brand">Axé <span>Gestão</span><small>ORGANIZAÇÃO • CUIDADO • COMUNIDADE</small></div><button class="secondary" id="roleBtn">Visão: Administrador</button></header>
+<main id="appMain" class="hidden">
+<div class="notice"><strong>Ambiente de demonstração.</strong> Os dados ficam apenas neste navegador. Não use informações pessoais reais. Login, permissões individuais e banco de dados ainda precisam ser implementados no servidor antes da publicação.</div>
+<section class="welcome"><div><h1 id="greeting">Painel do terreiro</h1><p>Gestão simples da casa, em um só lugar.</p></div><button id="newCharge">Registrar pagamento</button></section>
+<section class="grid">
+<div class="stat"><small>Filhos cadastrados</small><strong id="memberCount">0</strong></div>
+<div class="stat"><small>Mensalidade</small><strong>R$ 50,00</strong></div>
+<div class="stat"><small>Pagamentos do mês</small><strong id="paidCount">0</strong></div>
+<div class="stat"><small>Em aberto / atraso</small><strong id="pendingCount">0</strong></div>
+</section>
+<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button></nav>
+<section id="overview" class="panel tab">
+<h2>Resumo das mensalidades</h2><p class="muted">Valor igual para todos: R$ 50,00. Vencimento padrão: dia 10.</p>
+<div id="overviewTable"></div>
+</section>
+<section id="members" class="panel tab hidden">
+<h2>Cadastrar filho(a) da casa</h2>
+<form id="memberForm"><div class="field"><label for="memberName">Nome completo</label><input id="memberName" required placeholder="Nome do integrante"></div><div class="field"><label for="memberEmail">E-mail (opcional)</label><input id="memberEmail" type="email" placeholder="email@exemplo.com"></div><div class="field"><label for="memberStatus">Situação</label><select id="memberStatus"><option>Ativo</option><option>Inativo</option></select></div><button type="submit">Adicionar cadastro</button></form>
+<div id="membersTable"></div>
+</section>
+<section id="payments" class="panel tab hidden">
+<h2>Registrar pagamento</h2><form id="paymentForm"><div class="field"><label for="payer">Filho(a) da casa</label><select id="payer" required></select></div><div class="field"><label for="paymentMonth">Mês de referência</label><input id="paymentMonth" type="month" required></div><div class="field"><label for="paymentDate">Data do pagamento</label><input id="paymentDate" type="date" required></div><button type="submit">Salvar pagamento</button></form>
+<div id="paymentsTable"></div>
+</section>
+<section id="myaxe" class="panel tab hidden">
+<h2>Meu Axé</h2><p class="muted">Área ilustrativa do integrante. A seleção abaixo é apenas uma simulação; o acesso individual seguro será ativado com autenticação no servidor.</p>
+<div class="field" style="max-width:420px"><label for="myMember">Visualizar como</label><select id="myMember"></select></div><div id="mySummary" style="margin-top:16px"></div>
+</section>
+<footer>Axé Gestão • Protótipo de interface • Próxima etapa: autenticação, API e banco de dados escolhido pelo responsável.</footer>
+</main>
+<script>
+const KEY='axe-gestao-demo-v3';
+const initial=()=>({members:[],payments:[]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||initial()}catch{data=initial()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const monthNow=()=>new Date().toISOString().slice(0,7);
+const el=id=>document.getElementById(id);
+function monthLabel(m){if(!m)return '';const [y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
+function statusFor(m){return data.payments.some(p=>p.memberId===m.id&&p.month===monthNow())?'Pago':'Em aberto'}
+function render(){
+ el('memberCount').textContent=data.members.filter(m=>m.status==='Ativo').length;
+ const paid=data.payments.filter(p=>p.month===monthNow()).length;
+ el('paidCount').textContent=paid;el('pendingCount').textContent=Math.max(0,data.members.filter(m=>m.status==='Ativo').length-paid);
+ el('membersTable').innerHTML=data.members.length?`<table><thead><tr><th>Nome</th><th>E-mail</th><th>Situação</th></tr></thead><tbody>${data.members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.email||'—')}</td><td>${m.status}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nenhum integrante cadastrado.</p>';
+ const opts=data.members.filter(m=>m.status==='Ativo').map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+ el('payer').innerHTML=opts||'<option value="">Cadastre um integrante primeiro</option>';
+ el('myMember').innerHTML=opts||'<option value="">Nenhum integrante</option>';
+ const rows=data.members.filter(m=>m.status==='Ativo').map(m=>`<tr><td>${esc(m.name)}</td><td>${statusFor(m)==='Pago'?'<span class="pill ok">Pago</span>':'<span class="pill late">Em aberto</span>'}</td><td>${brl(50)}</td></tr>`).join('');
+ el('overviewTable').innerHTML=rows?`<table><thead><tr><th>Integrante</th><th>Status do mês</th><th>Valor</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="empty">Cadastre os filhos da casa para acompanhar as mensalidades.</p>';
+ el('paymentsTable').innerHTML=data.payments.length?`<table><thead><tr><th>Integrante</th><th>Referência</th><th>Pago em</th><th>Valor</th></tr></thead><tbody>${[...data.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{let m=data.members.find(x=>x.id===p.memberId);return `<tr><td>${esc(m?.name||'Cadastro removido')}</td><td>${monthLabel(p.month)}</td><td>${new Date(p.date+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>${brl(50)}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Nenhum pagamento registrado.</p>';
+ renderMy();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMy(){let m=data.members.find(x=>x.id===el('myMember').value)||data.members[0];el('mySummary').innerHTML=m?`<div class="stat"><small>Integrante</small><strong>${esc(m.name)}</strong><p>Status da mensalidade atual: ${statusFor(m)==='Pago'?'<span class="pill ok">Pago</span>':'<span class="pill late">Em aberto</span>'}</p><p class="muted">Mensalidade: R$ 50,00 • Vencimento: dia 10</p></div>`:'<p class="empty">Ainda não há cadastro para exibir.</p>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+el('memberForm').addEventListener('submit',e=>{e.preventDefault();data.members.push({id:crypto.randomUUID(),name:el('memberName').value.trim(),email:el('memberEmail').value.trim(),status:el('memberStatus').value});save();e.target.reset();render()});
+el('paymentForm').addEventListener('submit',e=>{e.preventDefault();let memberId=el('payer').value,month=el('paymentMonth').value,date=el('paymentDate').value;if(!memberId||!month||!date)return;if(data.payments.some(p=>p.memberId===memberId&&p.month===month)){alert('Já existe um pagamento registrado para este integrante e mês.');return}data.payments.push({id:crypto.randomUUID(),memberId,month,date});save();render();alert('Pagamento registrado neste navegador.')});
+el('myMember').addEventListener('change',renderMy);
+el('newCharge').addEventListener('click',()=>{document.querySelector('[data-tab="payments"]').click();el('paymentMonth').value=monthNow();el('paymentDate').value=new Date().toISOString().slice(0,10)});
+el('roleBtn').addEventListener('click',()=>alert('A troca de perfil é demonstrativa. Os perfis reais de administrador e integrante exigem autenticação e permissões no servidor.'));
+el('paymentMonth').value=monthNow();el('paymentDate').value=new Date().toISOString().slice(0,10);
+el('demoLogin').addEventListener('submit',e=>{
+ e.preventDefault();
+ const role=el('loginRole').value;
+ el('loginScreen').classList.add('hidden');
+ el('appMain').classList.remove('hidden');
+ document.querySelector('header').classList.remove('hidden');
+ if(role==='member'){
+   document.querySelector('[data-tab="members"]').classList.add('hidden');
+   document.querySelector('[data-tab="payments"]').classList.add('hidden');
+   document.querySelector('[data-tab="overview"]').classList.add('hidden');
+   document.querySelector('[data-tab="myaxe"]').click();
+   el('greeting').textContent='Meu Axé';
+   el('roleBtn').textContent='Visão: Filho(a) da casa';
+ } else {
+   el('roleBtn').textContent='Visão: Administrador';
+ }
+ render();
+});
+document.querySelector('header').classList.add('hidden');
+render();
+</script></body></html>
