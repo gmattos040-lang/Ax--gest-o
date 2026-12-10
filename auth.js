@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
 import { z } from 'zod';
-import { hashToken } from '../middleware/auth.js';
+import { hashToken } from './middleware/auth.js';
 
 const loginSchema = z.object({
   email: z.string().email().max(254),
