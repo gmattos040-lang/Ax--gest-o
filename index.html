@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div class="stat"><small>Pagamentos do mês</small><strong id="paidCount">0</strong></div>
 <div class="stat"><small>Em aberto / atraso</small><strong id="pendingCount">0</strong></div>
 </section>
-<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button></nav>
+<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button><button data-tab="calendar">Calendário</button></nav>
 <section id="overview" class="panel tab">
 <h2>Resumo das mensalidades</h2><p class="muted">Valor igual para todos: R$ 50,00. Vencimento padrão: dia 10.</p>
 <div id="overviewTable"></div>
@@ -91,10 +91,60 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div class="empty">O catálogo poderá reunir nome popular, nome científico, fotografia, tradição/linha relacionada, uso ritualístico registrado pela casa e observações de segurança.</div>
 <div class="notice" style="margin-top:14px"><strong>Cuidados importantes:</strong> não ingerir ervas nem aplicar preparações na pele ou nos olhos sem orientação profissional adequada. Plantas podem causar alergias, intoxicações e interações; fumaça pode agravar problemas respiratórios. Gestantes, crianças e pessoas com condições de saúde exigem cuidados especiais. Este espaço é cultural e religioso, não substitui orientação médica.</div>
 </section>
+<section id="calendar" class="panel tab hidden">
+<h2>Calendário da casa</h2>
+<p class="muted">Organize os dias de toque, giras, funções e compromissos do terreiro.</p>
+<div id="calendarAdmin">
+  <h2 style="margin-top:18px">Adicionar compromisso</h2>
+  <form id="eventForm">
+    <div class="field"><label for="eventTitle">Nome do compromisso</label><input id="eventTitle" required maxlength="100" placeholder="Ex.: Gira de Caboclos"></div>
+    <div class="field"><label for="eventType">Tipo</label><select id="eventType"><option value="Toque">Dia de toque</option><option value="Função">Função</option><option value="Outro">Outro compromisso</option></select></div>
+    <div class="field"><label for="eventDate">Data</label><input id="eventDate" type="date" required></div>
+    <div class="field"><label for="eventTime">Horário (opcional)</label><input id="eventTime" type="time"></div>
+    <div class="field"><label for="eventPlace">Local (opcional)</label><input id="eventPlace" maxlength="120" placeholder="Local do compromisso"></div>
+    <div class="field"><label for="eventNotes">Observações (opcional)</label><input id="eventNotes" maxlength="300" placeholder="Orientações para os filhos da casa"></div>
+    <button type="submit">Salvar no calendário</button>
+  </form>
+</div>
+<div class="row" style="justify-content:space-between;margin:22px 0 12px">
+  <button type="button" class="secondary" id="calendarPrev">← Anterior</button>
+  <strong id="calendarMonth" style="color:var(--gold2)"></strong>
+  <button type="button" class="secondary" id="calendarNext">Próximo →</button>
+</div>
+<div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px"></div>
+<h2 style="margin-top:22px">Próximos compromissos</h2>
+<div id="eventList"></div>
+<div class="notice" style="margin-top:14px">No protótipo, os compromissos ficam salvos somente neste navegador. A sincronização entre administrador e filhos da casa será ativada quando o banco de dados for conectado.</div>
+</section>
 <footer>Axé Gestão • Protótipo de interface • Próxima etapa: autenticação, API e banco de dados escolhido pelo responsável.</footer>
 </main>
 <script>
 const KEY='axe-gestao-demo-v3';
+const EVENT_KEY='axe-gestao-calendar-v1';
+let calendarEvents=[];try{calendarEvents=JSON.parse(localStorage.getItem(EVENT_KEY))||[]}catch{calendarEvents=[]}
+let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let demoRole='admin';
+const saveEvents=()=>localStorage.setItem(EVENT_KEY,JSON.stringify(calendarEvents));
+const localISO=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day};
+function renderCalendar(){
+ const monthName=calendarCursor.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ el('calendarMonth').textContent=monthName.charAt(0).toUpperCase()+monthName.slice(1);
+ const first=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth(),1);
+ const offset=(first.getDay()+6)%7;
+ const days=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,0).getDate();
+ const labels=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ let html=labels.map(x=>'<div style="text-align:center;color:var(--muted);font-size:12px;padding:5px">'+x+'</div>').join('');
+ for(let i=0;i<offset;i++) html+='<div></div>';
+ for(let day=1;day<=days;day++){
+  const date=localISO(new Date(calendarCursor.getFullYear(),calendarCursor.getMonth(),day));
+  const events=calendarEvents.filter(x=>x.date===date);
+  html+='<div style="min-height:82px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;overflow:hidden"><strong>'+day+'</strong>'+events.map(x=>'<div title="'+esc(x.title)+'" style="font-size:10px;line-height:1.25;margin-top:5px;padding:3px;background:'+(x.type==='Toque'?'#3b3020':'#26352a')+';border-radius:4px;overflow-wrap:anywhere">'+esc(x.type)+': '+esc(x.title)+'</div>').join('')+'</div>';
+ }
+ el('calendarGrid').innerHTML=html;
+ const upcoming=[...calendarEvents].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+ el('eventList').innerHTML=upcoming.length?upcoming.map(x=>'<div class="stat" style="margin:8px 0;padding:12px"><strong style="font-size:16px">'+esc(x.title)+'</strong><p style="margin:4px 0;color:var(--muted)">'+esc(x.type)+' • '+new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR')+(x.time?' • '+esc(x.time):'')+(x.place?' • '+esc(x.place):'')+'</p>'+(x.notes?'<p class="muted" style="margin:0">'+esc(x.notes)+'</p>':'')+(demoRole==='admin'?'<button type="button" class="secondary" data-delete-event="'+esc(x.id)+'" style="margin-top:8px">Excluir</button>':'')+'</div>').join(''):'<p class="empty">Nenhum compromisso cadastrado.</p>';
+ el('calendarAdmin').classList.toggle('hidden',demoRole!=='admin');
+}
 const initial=()=>({members:[],payments:[]});
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||initial()}catch{data=initial()}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
@@ -128,6 +178,8 @@ el('paymentMonth').value=monthNow();el('paymentDate').value=new Date().toISOStri
 el('demoLogin').addEventListener('submit',e=>{
  e.preventDefault();
  const role=el('loginRole').value;
+ demoRole=role;
+ renderCalendar();
  el('loginScreen').classList.add('hidden');
  el('appMain').classList.remove('hidden');
  document.querySelector('header').classList.remove('hidden');
@@ -144,5 +196,14 @@ el('demoLogin').addEventListener('submit',e=>{
  render();
 });
 document.querySelector('header').classList.add('hidden');
+el('eventForm').addEventListener('submit',e=>{
+ e.preventDefault();if(demoRole!=='admin')return;
+ calendarEvents.push({id:crypto.randomUUID(),title:el('eventTitle').value.trim(),type:el('eventType').value,date:el('eventDate').value,time:el('eventTime').value,place:el('eventPlace').value.trim(),notes:el('eventNotes').value.trim()});
+ saveEvents();e.target.reset();renderCalendar();alert('Compromisso salvo neste navegador.');
+});
+el('calendarPrev').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()-1,1);renderCalendar()});
+el('calendarNext').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1);renderCalendar()});
+el('eventList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-event]');if(!b||demoRole!=='admin')return;calendarEvents=calendarEvents.filter(x=>x.id!==b.dataset.deleteEvent);saveEvents();renderCalendar()});
+renderCalendar();
 render();
 </script></body></html>
