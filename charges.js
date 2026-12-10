@@ -4,8 +4,8 @@ import { requireAuth, requireRole } from './middleware/auth.js';
 
 const chargeSchema = z.object({
   memberId: z.string().uuid(),
-  referenceMonth: z.string().regex(/^\\d{4}-\\d{2}$/),
-  dueDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/)
+  referenceMonth: z.string().regex(/^\d{4}-\d{2}$/),
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 });
 
 export function chargeRoutes(adapter) {
@@ -31,7 +31,7 @@ export function chargeRoutes(adapter) {
   });
   router.post('/:chargeId/payments', requireRole('admin'), async (req, res) => {
     const parsed = z.object({
-      paidAt: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/),
+      paidAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       amountCents: z.number().int().positive().max(100000000)
     }).safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: 'INVALID_INPUT' });
