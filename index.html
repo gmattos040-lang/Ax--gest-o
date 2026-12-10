@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div class="stat"><small>Pagamentos do mês</small><strong id="paidCount">0</strong></div>
 <div class="stat"><small>Em aberto / atraso</small><strong id="pendingCount">0</strong></div>
 </section>
-<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button><button data-tab="calendar">Calendário</button></nav>
+<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button><button data-tab="kimbanda">Kimbanda</button><button data-tab="calendar">Calendário</button></nav>
 <section id="overview" class="panel tab">
 <h2>Resumo das mensalidades</h2><p class="muted">Valor igual para todos: R$ 50,00. Vencimento padrão: dia 10.</p>
 <div id="overviewTable"></div>
@@ -90,6 +90,18 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <h2 style="margin-top:22px">Ficha de erva</h2>
 <div class="empty">O catálogo poderá reunir nome popular, nome científico, fotografia, tradição/linha relacionada, uso ritualístico registrado pela casa e observações de segurança.</div>
 <div class="notice" style="margin-top:14px"><strong>Cuidados importantes:</strong> não ingerir ervas nem aplicar preparações na pele ou nos olhos sem orientação profissional adequada. Plantas podem causar alergias, intoxicações e interações; fumaça pode agravar problemas respiratórios. Gestantes, crianças e pessoas com condições de saúde exigem cuidados especiais. Este espaço é cultural e religioso, não substitui orientação médica.</div>
+</section>
+<section id="kimbanda" class="panel tab hidden">
+<h2>Espaço Kimbanda</h2>
+<p class="muted">Área dedicada ao estudo, à organização e ao registro dos fundamentos de Kimbanda conforme a tradição e as orientações da liderança religiosa da casa.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px">
+<article class="stat"><small>Conhecimento</small><strong style="font-size:19px">História e fundamentos</strong><p class="muted">Reúna textos, referências e ensinamentos sobre a história, os princípios e a diversidade das tradições de Kimbanda.</p></article>
+<article class="stat"><small>Estudo da casa</small><strong style="font-size:19px">Linhas e entidades</strong><p class="muted">Registre nomenclaturas, linhas de trabalho e informações próprias da tradição seguida pela casa.</p></article>
+<article class="stat"><small>Organização</small><strong style="font-size:19px">Ritos e calendário</strong><p class="muted">Consulte compromissos e mantenha orientações e materiais internos organizados para os integrantes autorizados.</p></article>
+</div>
+<h2 style="margin-top:22px">Caderno de Kimbanda</h2>
+<p class="muted">Espaço preparado para reunir apostilas, anotações de estudo, referências bibliográficas e comunicados da liderança. O cadastro de conteúdos poderá ser implementado em uma próxima etapa.</p>
+<div class="notice" style="margin-top:14px"><strong>Respeito aos fundamentos:</strong> Kimbanda possui diferentes tradições e formas de organização. Não existe uma única prática que represente todas as casas. Os conteúdos e procedimentos devem ser definidos pela liderança religiosa responsável. Este espaço é destinado à organização cultural e religiosa.</div>
 </section>
 <section id="calendar" class="panel tab hidden">
 <h2>Calendário da casa</h2>
