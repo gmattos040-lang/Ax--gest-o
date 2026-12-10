@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div class="stat"><small>Pagamentos do mês</small><strong id="paidCount">0</strong></div>
 <div class="stat"><small>Em aberto / atraso</small><strong id="pendingCount">0</strong></div>
 </section>
-<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button><button data-tab="kimbanda">Kimbanda</button><button data-tab="calendar">Calendário</button></nav>
+<nav class="tabs" aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="members">Filhos da casa</button><button data-tab="payments">Mensalidades</button><button data-tab="myaxe">Meu Axé</button><button data-tab="studies">Estudos</button><button data-tab="herbs">Ervas</button><button data-tab="kimbanda">Kimbanda</button><button data-tab="notices">Avisos</button><button data-tab="calendar">Calendário</button></nav>
 <section id="overview" class="panel tab">
 <h2>Resumo das mensalidades</h2><p class="muted">Valor igual para todos: R$ 50,00. Vencimento padrão: dia 10.</p>
 <div id="overviewTable"></div>
@@ -103,6 +103,18 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <p class="muted">Espaço preparado para reunir apostilas, anotações de estudo, referências bibliográficas e comunicados da liderança. O cadastro de conteúdos poderá ser implementado em uma próxima etapa.</p>
 <div class="notice" style="margin-top:14px"><strong>Respeito aos fundamentos:</strong> Kimbanda possui diferentes tradições e formas de organização. Não existe uma única prática que represente todas as casas. Os conteúdos e procedimentos devem ser definidos pela liderança religiosa responsável. Este espaço é destinado à organização cultural e religiosa.</div>
 </section>
+<section id="notices" class="panel tab hidden">
+<h2>Avisos da casa</h2>
+<p class="muted">Comunicados para os integrantes. No protótipo, os avisos ficam salvos apenas neste navegador.</p>
+<div id="noticeAdmin">
+<form id="noticeForm">
+<div class="field"><label for="noticeTitle">Título do aviso</label><input id="noticeTitle" required maxlength="100" placeholder="Ex.: Orientações para a próxima gira"></div>
+<div class="field" style="grid-column:1/-1"><label for="noticeBody">Mensagem</label><textarea id="noticeBody" required maxlength="1200" rows="4" style="width:100%;background:#111;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:8px"></textarea></div>
+<button type="submit">Publicar aviso</button>
+</form>
+</div>
+<div id="noticeList" style="margin-top:18px"></div>
+</section>
 <section id="calendar" class="panel tab hidden">
 <h2>Calendário da casa</h2>
 <p class="muted">Organize os dias de toque, giras, funções e compromissos do terreiro.</p>
@@ -128,16 +140,23 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 <div id="eventList"></div>
 <div class="notice" style="margin-top:14px">No protótipo, os compromissos ficam salvos somente neste navegador. A sincronização entre administrador e filhos da casa será ativada quando o banco de dados for conectado.</div>
 </section>
-<footer>Axé Gestão • Protótipo de interface • Próxima etapa: autenticação, API e banco de dados escolhido pelo responsável.</footer>
+<footer>Axé Gestão • Versão demonstrativa • Para uso real: conectar banco escolhido pelo responsável, autenticação e permissões.</footer>
 </main>
 <script>
 const KEY='axe-gestao-demo-v3';
 const EVENT_KEY='axe-gestao-calendar-v1';
+const NOTICE_KEY='axe-gestao-notices-v1';
+let notices=[];try{notices=JSON.parse(localStorage.getItem(NOTICE_KEY))||[]}catch{notices=[]}
+const saveNotices=()=>localStorage.setItem(NOTICE_KEY,JSON.stringify(notices));
 let calendarEvents=[];try{calendarEvents=JSON.parse(localStorage.getItem(EVENT_KEY))||[]}catch{calendarEvents=[]}
 let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let demoRole='admin';
 const saveEvents=()=>localStorage.setItem(EVENT_KEY,JSON.stringify(calendarEvents));
 const localISO=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day};
+function renderNotices(){
+ el('noticeAdmin').classList.toggle('hidden',demoRole!=='admin');
+ el('noticeList').innerHTML=notices.length?[...notices].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(n=>'<article class="stat" style="margin:10px 0;padding:14px"><strong style="font-size:18px">'+esc(n.title)+'</strong><p style="white-space:pre-wrap;margin:8px 0">'+esc(n.body)+'</p><small class="muted">'+new Date(n.createdAt).toLocaleString('pt-BR')+'</small>'+(demoRole==='admin'?'<div style="margin-top:10px"><button type="button" class="secondary" data-delete-notice="'+esc(n.id)+'">Excluir aviso</button></div>':'')+'</article>').join(''):'<p class="empty">Nenhum aviso publicado.</p>';
+}
 function renderCalendar(){
  const monthName=calendarCursor.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
  el('calendarMonth').textContent=monthName.charAt(0).toUpperCase()+monthName.slice(1);
@@ -181,6 +200,8 @@ function render(){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderMy(){let m=data.members.find(x=>x.id===el('myMember').value)||data.members[0];el('mySummary').innerHTML=m?`<div class="stat"><small>Integrante</small><strong>${esc(m.name)}</strong><p>Status da mensalidade atual: ${statusFor(m)==='Pago'?'<span class="pill ok">Pago</span>':'<span class="pill late">Em aberto</span>'}</p><p class="muted">Mensalidade: R$ 50,00 • Vencimento: dia 10</p></div>`:'<p class="empty">Ainda não há cadastro para exibir.</p>'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+el('noticeForm').addEventListener('submit',e=>{e.preventDefault();if(demoRole!=='admin')return;notices.push({id:crypto.randomUUID(),title:el('noticeTitle').value.trim(),body:el('noticeBody').value.trim(),createdAt:new Date().toISOString()});saveNotices();e.target.reset();renderNotices();alert('Aviso publicado neste navegador.')});
+el('noticeList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-notice]');if(!b||demoRole!=='admin')return;notices=notices.filter(n=>n.id!==b.dataset.deleteNotice);saveNotices();renderNotices()});
 el('memberForm').addEventListener('submit',e=>{e.preventDefault();data.members.push({id:crypto.randomUUID(),name:el('memberName').value.trim(),email:el('memberEmail').value.trim(),status:el('memberStatus').value});save();e.target.reset();render()});
 el('paymentForm').addEventListener('submit',e=>{e.preventDefault();let memberId=el('payer').value,month=el('paymentMonth').value,date=el('paymentDate').value;if(!memberId||!month||!date)return;if(data.payments.some(p=>p.memberId===memberId&&p.month===month)){alert('Já existe um pagamento registrado para este integrante e mês.');return}data.payments.push({id:crypto.randomUUID(),memberId,month,date});save();render();alert('Pagamento registrado neste navegador.')});
 el('myMember').addEventListener('change',renderMy);
@@ -192,6 +213,7 @@ el('demoLogin').addEventListener('submit',e=>{
  const role=el('loginRole').value;
  demoRole=role;
  renderCalendar();
+ renderNotices();
  el('loginScreen').classList.add('hidden');
  el('appMain').classList.remove('hidden');
  document.querySelector('header').classList.remove('hidden');
@@ -217,5 +239,6 @@ el('calendarPrev').addEventListener('click',()=>{calendarCursor=new Date(calenda
 el('calendarNext').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1);renderCalendar()});
 el('eventList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-event]');if(!b||demoRole!=='admin')return;calendarEvents=calendarEvents.filter(x=>x.id!==b.dataset.deleteEvent);saveEvents();renderCalendar()});
 renderCalendar();
+renderNotices();
 render();
 </script></body></html>
