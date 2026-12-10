@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth, requireRole } from '../middleware/auth.js';
+import { requireAuth, requireRole } from './middleware/auth.js';
 
 const memberSchema = z.object({
   fullName: z.string().trim().min(2).max(160),
