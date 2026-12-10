@@ -1,0 +1,36 @@
+AXÉ GESTÃO — PACOTE DE PREPARAÇÃO TÉCNICA 2.0
+
+O QUE ESTÁ INCLUÍDO
+- index.html: protótipo visual responsivo, com áreas demonstrativas de administrador e Meu Axé.
+- database/postgresql-reference.sql: modelo inicial de dados para PostgreSQL, sujeito a adaptação ao banco que o responsável escolher.
+- docs/PROXIMAS-ETAPAS.md: plano para transformar o protótipo em serviço real.
+- .env.example: lista de variáveis esperadas no futuro backend (sem credenciais).
+
+CONFIGURAÇÕES DEFINIDAS
+- Nome: Axé Gestão
+- Tradição: Umbanda
+- Identidade visual: preto e dourado
+- Área dos filhos: Meu Axé
+- Acesso: administrador e filhos da casa
+- Mensalidade: R$ 50,00
+- Vencimento: dia 10
+- Formato: site responsivo para celular e computador
+
+COMO TESTAR A DEMONSTRAÇÃO
+1. Extraia o ZIP.
+2. Abra index.html em um navegador atualizado.
+3. Escolha Administrador ou Meu Axé.
+4. Digite qualquer usuário e senha não vazios.
+
+LIMITAÇÕES IMPORTANTES
+Este pacote NÃO é uma plataforma pronta para produção.
+- O login é apenas demonstrativo: qualquer usuário/senha não vazios entram.
+- Os dados ficam no armazenamento local do navegador e não são compartilhados entre dispositivos.
+- Não há backend, banco remoto, autenticação segura, recuperação de senha ou isolamento real entre contas.
+- A área Meu Axé ainda não está protegida para que cada filho veja exclusivamente os próprios dados.
+- Não cadastre dados pessoais reais, CPF, endereço, dados bancários ou informações sensíveis nesta demonstração.
+
+PRÓXIMO PASSO OBRIGATÓRIO
+Antes de publicar, o responsável precisa escolher o provedor de banco de dados e hospedagem. O SQL incluído é apenas uma referência PostgreSQL; não cria uma conta, banco, domínio ou hospedagem. As credenciais e chaves devem ser configuradas no servidor, nunca expostas no HTML/JavaScript do navegador.
+
+Privacidade: coletar somente dados necessários, definir quem pode consultar cada informação, implementar controles de acesso, HTTPS, backups, política de privacidade e medidas compatíveis com a LGPD.
